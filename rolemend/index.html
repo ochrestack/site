@@ -58,6 +58,17 @@
   .fine { font-size: 15px; color: var(--muted); }
   details { margin: 8px 0 24px; font-size: 15px; color: var(--muted); }
   summary { cursor: pointer; }
+  /* A short desktop window (1024x600): the first screen keeps the picture, the three benefits, the price with Buy and the trust line. */
+  @media (min-width: 601px) and (max-height: 700px) {
+    header { padding-top: 14px; }
+    header img { width: 30px; height: 30px; }
+    h1 { margin: 12px 0 4px; font-size: 26px; }
+    .sub { font-size: 16px; line-height: 1.4; margin-bottom: 8px !important; }
+    .hero { height: 204px; object-fit: cover; object-position: left top; margin: 0 0 6px; }
+    .top > ul { margin: 2px 0 !important; }
+    .top > ul li { line-height: 1.4; }
+    .buy .price { margin-bottom: 4px !important; }
+  }
   @media (max-width: 600px) {
     .not-phone { display: none; }
     header { padding-top: 10px; }
@@ -73,6 +84,7 @@
     .top > a { order: 2; }
     .top > ul { order: 3; }
     .top .buy > .fine { order: 4; }
+    .top .buy > #trust { order: 1; }
     .settings-fig { display: none; }
     figure { margin: 20px 0; }
     .wide-only { display: none; }
@@ -138,7 +150,7 @@
   <p class="narrow-only">On Settings a notice at the top says saving is switched off, and Save Changes is greyed out (the film shows it). A save sent anyway is refused: "This account is view only, so nothing was changed."</p>
   <figure class="settings-fig">
     <picture><source media="(max-width: 600px)" srcset="img/view-only-settings-phone.png" width="400" height="390"><img src="img/view-only-settings-typed.png" alt="Settings &gt; General for the View Only user, with 'Plants, tours and a new tagline' typed into Tagline, the 'View only' marker in the toolbar and, above the form, the sentence 'This account is view only. You can read this screen; saving is switched off.'" width="900" height="330" loading="lazy"></picture>
-    <figcaption>The reason is on top, and a Tagline can be typed but not saved: Save Changes, further down, is greyed out (the film shows it). A save sent anyway is refused: "This account is view only, so nothing was changed."</figcaption>
+    <figcaption>The reason is on top; a Tagline can be typed but not saved, and Save Changes further down is greyed out. A save sent anyway is refused: "This account is view only, so nothing was changed."</figcaption>
   </figure>
 
   <h2>Media Library (no uploads)</h2>
@@ -151,7 +163,7 @@
 
   <h2 id="pro">Rolemend Pro</h2>
   <ul>
-    <li><strong>Access ends on:</strong> set it on Users &gt; Add User or on the profile (picture below); on that date the person loses the role and is signed out, even if nobody remembers.</li>
+    <li><strong>Access ends on:</strong> set it on Users &gt; Add User or on the profile; on that date the person loses the role and is signed out.</li>
     <li><strong>Media &gt; Text Changes:</strong> every title, alt text, caption and description change by the media role, before and after, with Undo and CSV. The list starts when Pro is activated: install Pro before you give someone the media role.</li>
   </ul>
   <figure>

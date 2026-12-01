@@ -67,45 +67,45 @@
 </header>
 <main>
   <h1>Rolemend quick start</h1>
-  <p>Installing Rolemend, giving someone a role, and what Rolemend Pro adds. Each zip also has a <code>readme.txt</code> with answers to common questions. Back to the <a href="index.html">Rolemend product page</a>.</p>
+  <p>Install Rolemend, give someone a role, and see what Rolemend Pro adds. Back to the <a href="index.html">Rolemend product page</a>.</p>
 
   <h2 id="install">Install</h2>
   <p>Requires WordPress 6.5 or later and PHP 7.4 or later.</p>
   <ol>
     <li>Get the zips. Everyone needs the free plugin, <a href="download/rolemend.zip?v=1.3.8">rolemend.zip</a> (version 1.3.8), from this site. Pro buyers also get <code>rolemend-pro.zip</code> (version 1.2.8) from Polar, through the link in the order email. Do not unzip them.</li>
     <li>In WordPress, go to <strong>Plugins &gt; Add Plugin</strong>, click <strong>Upload Plugin</strong>, choose <code>rolemend.zip</code>, then <strong>Install Now</strong> and <strong>Activate</strong>. Activation adds the two roles and nothing else: no notice, no wizard, no redirect.</li>
-    <li>Pro only: do the same with <code>rolemend-pro.zip</code>, after the free plugin. If you activate Pro first, it activates and does nothing, and the Plugins screen shows one notice, "Rolemend Pro needs the free Rolemend plugin.", with a link to download or activate it; Pro starts as soon as the free plugin is active. If the free plugin is deactivated or removed later, Pro stops and shows the same notice.</li>
+    <li>Pro only: do the same with <code>rolemend-pro.zip</code>, after the free plugin. If you activate Pro first, it does nothing and the Plugins screen shows one notice, "Rolemend Pro needs the free Rolemend plugin.", with a link to download or activate it; Pro starts as soon as the free plugin is active.</li>
   </ol>
 
   <h2 id="give">Give someone a role</h2>
   <ol>
-    <li>Go to <strong>Users &gt; Rolemend</strong>. It lists who has each role and what each role can do, cannot do and does not lock.</li>
+    <li>Go to <strong>Users &gt; Rolemend</strong>: it lists who has each role and what each can do, cannot do and does not lock.</li>
     <li>Click <strong>Add a user with this role</strong> under <em>View Only</em> or <em>Media Library (no uploads)</em>. Users &gt; Add User opens with the role already chosen; fill in the username and email and click <strong>Add User</strong>.</li>
     <li>For someone who already has an account, open their profile (<strong>Users &gt; All Users &gt; Edit</strong>), choose the role under <strong>Role</strong> and click <strong>Update User</strong>.</li>
   </ol>
   <figure>
     <a href="img/users-rolemend-top.png"><picture><source media="(max-width: 600px)" srcset="img/users-rolemend-top-phone.png" width="400" height="620"><img src="img/users-rolemend-top.png" alt="Users > Rolemend as the administrator: 'Two roles you can give from Users > Add User or from a user's profile. Nothing else on the site was changed when Rolemend was activated.' The View Only card lists Ravi Patel (ravi, ravi@patel-accounts.example), the 'Add a user with this role' button, and the start of 'What it can do'" width="900" height="600" loading="lazy"></picture></a>
-    <figcaption>Users &gt; Rolemend: who has each role, and the button that opens Add User with the role chosen.</figcaption>
+    <figcaption>Users &gt; Rolemend: who has each role.</figcaption>
   </figure>
   <figure>
     <picture><source media="(max-width: 600px)" srcset="img/add-user-view-only-phone.png" width="390" height="300"><img src="img/add-user-view-only.png" alt="Users > Add User for Ravi Patel: a strong password set, 'Send the new user an email about their account' unticked, Role set to View Only, and the Add User button" width="900" height="600" loading="lazy"></picture>
-    <figcaption>Add User, opened from Users &gt; Rolemend: View Only is already chosen.</figcaption>
+    <figcaption>Add User, opened from that button: View Only is chosen.</figcaption>
   </figure>
 
   <h2 id="view-only">What a View Only user sees</h2>
-  <p>A "View only" marker in the toolbar on every screen, and the screens an Administrator sees for WordPress itself: Dashboard, Posts, Pages, Media, Comments, Appearance, Plugins, Users, Tools &gt; Site Health and every Settings screen. Lists show every post and page, drafts and private ones included. A save on WordPress's own screens is refused with "This account is view only, so nothing was changed. Ask an administrator if this change is needed." On their Profile they can change their own password and nothing else (not two-factor set-up, and not "Log Out Everywhere Else"; an administrator can turn two-factor sign-in on for them). Drafts are listed but cannot be opened (the message says the editor does not open), Tools &gt; Export and the file editors are not available, and other plugins' screens and menu entries appear only if they use WordPress's own Settings permission. Of WooCommerce's, only Tools &gt; Scheduled Actions appears: it can be read, and its Run and Cancel links are greyed out (sent anyway, they show the same refusal and do nothing). WooCommerce's other screens, and Yoast SEO's, GiveWP's and Contact Form 7's, do not appear, and neither do other plugins' links on the Plugins screen, Dashboard widgets or notices. Opening a screen that exists only to change things (Add User, another person's profile, Export) says that the screen does not open. Appearance &gt; Editor (Design with a classic theme) opens, but its previews of posts, pages and navigation are empty, and a notice in the editor says why.</p>
+  <p>A "View only" marker in the toolbar on every screen, and the screens an Administrator sees for WordPress itself, with drafts and private posts listed (a draft cannot be opened). A save is refused with "This account is view only, so nothing was changed. Ask an administrator if this change is needed." On their Profile they can change their own password and nothing else (not two-factor set-up, and not "Log Out Everywhere Else"; an administrator can turn two-factor sign-in on for them). Export and the file editors are not available. Of other plugins' screens, only those that use WordPress's own Settings permission appear; of WooCommerce's, only Tools &gt; Scheduled Actions, which can be read (its Run and Cancel links are greyed out). A screen that exists only to change things (Add User, another person's profile, Export) says that it does not open.</p>
 
   <h2 id="media">What a Media Library (no uploads) user sees</h2>
-  <p>Dashboard, <strong>Media &gt; Library</strong> (grid and list, search and filters) and their own Profile. After signing in at the usual login page they land on Media &gt; Library (unless the sign-in link asks for another page). To fix alt text: click a photo, type in <strong>Alternative Text</strong> and click elsewhere; "Saved." appears. Title, Caption and Description save the same way, or on the Edit Media screen with <strong>Update</strong>. There is no Add Media File and no Edit Image button; a dropped file is refused with a plain message. On a WooCommerce shop they sign in to wp-admin like any other account, not to the shop's My account page. Images already placed in posts and pages keep the alt text they were inserted with; featured images, galleries and shop product photos that the theme reads from the library show the new text.</p>
+  <p>Dashboard, <strong>Media &gt; Library</strong> and their own Profile. After signing in at the usual login page they land on Media &gt; Library, on a WooCommerce shop too. To fix alt text, click a photo, type in <strong>Alternative Text</strong> and click elsewhere; "Saved." appears. Title, Caption and Description save the same way, or on the Edit Media screen with <strong>Update</strong>. There is no Add Media File and no Edit Image button; a dropped file is refused with a plain message. Images already placed in posts keep the alt text they were inserted with; featured images, galleries and shop product photos show the new text.</p>
   <figure>
     <img src="img/media-role-card.png" alt="The Media Library (no uploads) card on Users > Rolemend: Jo Osei holds the role; What it can do (open Dashboard, Media > Library and their own Profile; save Title, Alternative Text, Caption and Description; sign in straight to Media > Library); What it cannot do (upload in any way, delete or trash, Edit Image, change Uploaded to, change media through another plugin's tool, upload even if a role editor later gives upload rights); What it does not lock (alt text already placed in posts and pages)" width="401" height="433" loading="lazy">
-    <figcaption>The media role's card on Users &gt; Rolemend: what it can do, cannot do and does not lock.</figcaption>
+    <figcaption>The media role's card: what it can do, cannot do and does not lock.</figcaption>
   </figure>
 
   <h2 id="pro">Rolemend Pro</h2>
   <ul>
-    <li><strong>Access ends on.</strong> Set the date on Users &gt; Add User, under Role (it must be after today; it is used only when the role is View Only or Media Library (no uploads)), or open the person's profile (Users &gt; All Users &gt; Edit), set the date and click <strong>Update User</strong>; the profile field appears only for people with one of the two roles. On that date, in the site's time zone, they lose the role and are signed out; their account stays. Users &gt; Rolemend shows the dates, soonest first. A date of today or earlier saved on a profile ends access at once, and the screen says "Access ended now".</li>
-    <li><strong>Media &gt; Text Changes.</strong> Every change of Title, Alternative Text, Caption and Description made by the media role: who, when, before and after. <strong>Undo</strong> puts one value back; a change to a field someone else has changed since is skipped and says so. The form under the list undoes everything one person changed since a date. <strong>Download CSV</strong> saves the filtered list. Only administrators can open this screen. The list starts when Rolemend Pro is activated: changes made before that are not in it, so install Pro before you give someone the media role.</li>
+    <li><strong>Access ends on.</strong> Set the date on Users &gt; Add User, under Role (it must be after today and counts only for View Only and Media Library (no uploads)), or on the person's profile, then click <strong>Update User</strong>. On that date, in the site's time zone, they lose the role and are signed out; their account stays. A date of today or earlier saved on a profile ends access at once, and the screen says "Access ended now".</li>
+    <li><strong>Media &gt; Text Changes.</strong> Every change of Title, Alternative Text, Caption and Description by the media role: who, when, before and after, with <strong>Undo</strong> (one change, or everything one person changed since a date) and <strong>Download CSV</strong>. Only administrators can open it. The list starts when Rolemend Pro is activated, so install Pro before you give someone the media role.</li>
   </ul>
   <figure>
     <picture><source media="(max-width: 600px)" srcset="img/pro-add-user-phone.png" width="390" height="261"><img src="img/pro-add-user-access-ends.png" alt="Users > Add User with Rolemend Pro active: Role set to Media Library (no uploads) and, below it, Access ends on set to 12/31/2027 with the note that it applies when the role is View Only or Media Library (no uploads)" width="807" height="230" loading="lazy"></picture>
@@ -117,18 +117,18 @@
   </figure>
   <figure>
     <img src="img/pro-users-rolemend-dates.png" alt="Users > Rolemend with Pro active: the View Only card lists Ravi Patel as 'Ravi Patel · ravi · ends March 31, 2027', with his address under the line, and the other holders after him" width="401" height="451" loading="lazy">
-    <figcaption>Users &gt; Rolemend with Pro: each person's end date on their line; people with a date come first, the soonest first, and a long list shows ten and "Show the other n users".</figcaption>
+    <figcaption>Users &gt; Rolemend with Pro: each person's end date.</figcaption>
   </figure>
-  <p id="updates"><strong>Updating.</strong> Neither plugin checks for updates by itself. For Pro, download the new <code>rolemend-pro.zip</code> from your order email or order page, then <strong>Plugins &gt; Add Plugin &gt; Upload Plugin</strong>, <strong>Install Now</strong> and <strong>Replace current with uploaded</strong>. Update the free plugin the same way with <code>rolemend.zip</code> from the <a href="index.html">product page</a>.</p>
+  <p id="updates"><strong>Updating.</strong> Neither plugin checks for updates by itself. Download the new <code>rolemend-pro.zip</code> from your order email or order page (the free <code>rolemend.zip</code> from the <a href="index.html">product page</a>), then <strong>Plugins &gt; Add Plugin &gt; Upload Plugin</strong>, <strong>Install Now</strong> and <strong>Replace current with uploaded</strong>.</p>
 
   <h2 id="remove">Deactivate or delete</h2>
-  <p>Deactivating stops both roles at once: their users can no longer open wp-admin. Reactivating gives them back the same access. Deleting the plugin removes both roles; the users keep their accounts with no role on the site, and Users &gt; Rolemend says so before you delete. On multisite, each site gets the roles separately, and neither role opens Network Admin.</p>
+  <p>Deactivating stops both roles at once: their users can no longer open wp-admin, and reactivating gives the same access back. Deleting the plugin removes both roles; the users keep their accounts with no role. On multisite, each site gets the roles separately, and neither role opens Network Admin.</p>
 
   <h2 id="limits">Limits</h2>
-  <p>What the roles do not lock is listed on Users &gt; Rolemend and on the <a href="index.html#not-locked">product page</a>. In short: what another plugin does outside the database, such as sending an email; code that runs before WordPress knows who is signed in; and anything the account can read, including user email addresses. Rolemend 1.3.8 and Rolemend Pro 1.2.8 were tested on Linux with WordPress 7.1.4 and 6.5.14, PHP 8.3 and MariaDB 10.11; PHP 7.4 passed the integration and HTTP tests on the previous release (1.3.7) and was not re-run on 1.3.8 (<a href="how-we-tested.html">how we tested</a>). MySQL 8, Apache, nginx and Windows or macOS servers are untested.</p>
+  <p>What the roles do not lock is listed on Users &gt; Rolemend and on the <a href="index.html#not-locked">product page</a>. Rolemend 1.3.8 and Rolemend Pro 1.2.8 were tested on Linux with WordPress 7.1.4 and 6.5.14, PHP 8.3 and MariaDB 10.11; PHP 7.4 passed the integration and HTTP tests on the previous release (1.3.7) and was not re-run on 1.3.8 (<a href="how-we-tested.html">how we tested</a>). MySQL 8, Apache, nginx and Windows or macOS servers are untested.</p>
 
   <h2 id="privacy">Privacy</h2>
-  <p>Neither plugin contacts any server: no telemetry, no analytics, no licence check, no update check of its own. Rolemend stores only the two roles. Pro stores the end dates and the media text changes in your site's own database; deleting Pro removes both.</p>
+  <p>Neither plugin contacts any server: no telemetry, no analytics, no licence check, no update check. Pro stores the end dates and the media text changes in your site's own database; deleting Pro removes both.</p>
 
   <h2 id="support">Support</h2>
   <p>Email <a href="mailto:support@ochrestack.com">support@ochrestack.com</a> with your WordPress and PHP versions, the role, the screen, and any other plugin involved.</p>
