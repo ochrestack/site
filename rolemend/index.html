@@ -122,13 +122,13 @@
   <div class="buy" style="margin-top:10px">
     <p class="price" style="margin-bottom:6px"><strong>Free, both roles:</strong> <a href="download/rolemend.zip?v=1.3.8">rolemend.zip</a> 1.3.8<br><strong>Pro, $19 once:</strong> <a class="button" id="buy" href="https://buy.polar.sh/polar_cl_bQ7kLo8eO7svyqkKQKrtCjRFnSYnQbUaLL8HS3A5b3X">Buy for $19</a></p>
     <p class="fine" id="trust" style="margin-bottom:6px">Tested on WordPress 7.1.4 and 6.5.14, PHP 8.3, on Linux · GPL source included · <a href="mailto:support@ochrestack.com">support@ochrestack.com</a></p>
-    <p class="fine" style="margin-bottom:0">Handing access to a contractor? Pro ends it on a date you choose and undoes their alt-text edits. For a team member or an auditor you don't need Pro: both roles are in the free plugin.</p>
+    <p class="fine" style="margin-bottom:0">Handing access to a contractor? Pro ends it on a date you choose and undoes their alt-text edits. A team member or an auditor needs only the free plugin.</p>
   </div>
 
   </div>
 
   <div class="box warn">
-    <strong>Why a role editor can't do this.</strong> WordPress lists posts only for people who may edit them, and opens the Media Library only for people who may upload. Two site owners asked WordPress.org's support forums for exactly these roles. WordPress core cannot do either job, which is why both askers were told "Partly" and "no combination of capabilities".
+    <strong>Why a role editor can't do this.</strong> WordPress lists posts only for people who may edit them, and opens the Media Library only for people who may upload. WordPress core cannot do either job, which is why both askers were told "Partly" and "no combination of capabilities".
   </div>
 
   <section id="watch">
@@ -138,7 +138,7 @@
         <source src="video/rolemend-demo-1080p.mp4" type="video/mp4" media="(min-width: 768px)">
         <source src="video/rolemend-demo-720p.mp4" type="video/mp4">
       </video>
-      <figcaption>The demo, 57 s, captions only, no sound (1080p, 720p on phones; <a href="video/rolemend-demo-1080p.mp4">open full size</a>). Recorded on Rolemend 1.3.6 and Rolemend Pro 1.2.6; the pictures on this page are from 1.3.8 and 1.2.8. Faster parts say "sped up".</figcaption>
+      <figcaption>The demo, 57 s, captions only, no sound (1080p, 720p on phones; <a href="video/rolemend-demo-1080p.mp4">open full size</a>). Recorded on Rolemend 1.3.6 and Rolemend Pro 1.2.6; the pictures here are from 1.3.8 and 1.2.8.</figcaption>
     </figure>
     <div class="buy">
       <p><strong>Rolemend Pro</strong>, the last part of the film: <a class="button" id="buy-film" href="https://buy.polar.sh/polar_cl_bQ7kLo8eO7svyqkKQKrtCjRFnSYnQbUaLL8HS3A5b3X">Buy for $19</a> <span class="fine">once, unlimited sites; both roles are in the free plugin.</span></p>
@@ -150,7 +150,7 @@
   <p class="narrow-only">On Settings a notice at the top says saving is switched off, and Save Changes is greyed out (the film shows it). A save sent anyway is refused: "This account is view only, so nothing was changed."</p>
   <figure class="settings-fig">
     <picture><source media="(max-width: 600px)" srcset="img/view-only-settings-phone.png" width="400" height="390"><img src="img/view-only-settings-typed.png" alt="Settings &gt; General for the View Only user, with 'Plants, tours and a new tagline' typed into Tagline, the 'View only' marker in the toolbar and, above the form, the sentence 'This account is view only. You can read this screen; saving is switched off.'" width="900" height="330" loading="lazy"></picture>
-    <figcaption>The reason is on top; a Tagline can be typed but not saved, and Save Changes further down is greyed out. A save sent anyway is refused: "This account is view only, so nothing was changed."</figcaption>
+    <figcaption>A Tagline can be typed but not saved: the reason is on top, and Save Changes further down is greyed out. A save sent anyway is refused.</figcaption>
   </figure>
 
   <h2>Media Library (no uploads)</h2>
@@ -159,7 +159,7 @@
     <a href="img/media-role.jpg"><picture><source media="(max-width: 600px)" srcset="img/media-role-phone.jpg" width="400" height="629"><img src="img/media-role.jpg" alt="Two captures of Jo Osei's Media Library (no uploads) session. Above: Attachment details for a red hibiscus photo uploaded by Sam Carter, with 'Saved.' at the top and Alternative Text 'Red hibiscus in flower, close-up'. Below: the library after a dropped photo, with the notice 'meadow-in-july.jpg: This account cannot upload files, so nothing was uploaded. Ask an administrator to add the file to the Media Library.', the menu with only Dashboard, Media and Profile, no Add Media File button, and the first row of photographs" width="900" height="939" loading="lazy"></picture></a>
     <figcaption>Above: alt text saved on a photo someone else uploaded. Below: a photo dropped onto the library is refused and nothing is added.</figcaption>
   </figure>
-  <p class="fine">Images already placed in posts keep the alt text they were inserted with; featured images, galleries and shop product photos show the new text.</p>
+  <p class="fine">Images already placed in posts keep their old alt text; featured images, galleries and shop photos show the new text.</p>
 
   <h2 id="pro">Rolemend Pro</h2>
   <ul>
@@ -193,7 +193,7 @@
   </details>
 
   <div class="box" id="free-route">
-    <strong>When you may not need Rolemend.</strong> If you only need WordPress's own screens locked, a free plugin may do. In our test of Readministrator 1.0.1, a free read-only plugin, its user could still upload a photo in Media &gt; Add New and download an export file with a draft's text in it; View Only was refused both. Rolemend also adds the media role, plain refusal messages, and a stop on other plugins' database writes.
+    <strong>When you may not need Rolemend.</strong> If you only need WordPress's own screens locked, a free plugin may do. In our test of Readministrator 1.0.1, a free read-only plugin, its user could still upload a photo and export a draft's text; View Only was refused both.
   </div>
 
   <details id="not-locked">
@@ -211,9 +211,8 @@
 
   <h2 id="details">Details</h2>
   <ul>
-    <li><a href="quick-start.html">Quick start</a>: install, give a role, Pro, updates.</li>
-    <li><a href="how-we-tested.html">How we tested</a>: the counts, the versions, how the images and the video were made.</li>
-    <li>Privacy: neither plugin contacts any server. A View Only user can read user email addresses and commenter details, so choose who gets the role.</li>
+    <li><a href="quick-start.html">Quick start</a> and <a href="how-we-tested.html">how we tested</a> (counts, versions, how the pictures were made).</li>
+    <li>Privacy: neither plugin contacts any server.</li>
     <li>GPL-2.0-or-later, full source in both zips. Support: <a href="mailto:support@ochrestack.com">support@ochrestack.com</a>.</li>
   </ul>
 </main>
