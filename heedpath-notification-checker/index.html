@@ -73,6 +73,29 @@
     table { font-size: 14px; }
     th, td { padding: 6px; }
   }
+  /* Short or narrow screens: price and Buy come before the three benefits, so the button is on the first screen. */
+  @media (max-width: 600px), (max-height: 700px) {
+    main { display: flex; flex-direction: column; }
+    main > * { order: 5; }
+    main > h1 { order: 0; }
+    main > .sub { order: 1; }
+    main > #answer { order: 2; }
+    main > .buy { order: 3; }
+    main > .benefits { order: 4; margin-top: 4px; }
+    header { padding-top: 12px; }
+    h1 { margin-top: 10px; }
+    #answer { margin: 6px 0; }
+  }
+  @media (max-width: 600px) {
+    .sub { font-size: 15px; line-height: 1.4; margin-bottom: 8px; }
+    h1 { font-size: 23px; margin-bottom: 4px; }
+    .buy-row p:first-child { flex: 1 1 100%; order: 2; }
+    .buy-row p.note { flex: 1 1 100%; order: 1; }
+    .buy .button { display: block; text-align: center; padding: 7px 8px; font-size: 15px; }
+    #answer { margin-top: 8px; }
+    .buy { margin: 6px 0 6px; }
+    .buy .price { margin: 0 0 6px; }
+  }
   footer { margin-top: 72px; padding-bottom: 48px; color: var(--muted); font-size: 15px; }
   footer a { margin-right: 18px; }
 </style>
@@ -91,7 +114,7 @@
       <source media="(max-width: 600px)" srcset="img/answer-grace-narrow-top.png" width="800" height="440">
       <img class="shot" src="img/answer-grace-top.png" alt="The top of Heedpath's answer screen: Heedpath check: LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated. Person: Grace Okafor, with her email address. Notification scheme: Larkfield Service Notifications. Answer: Not notified by the scheme. On wide screens the picture goes on to the deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level Internal only." width="1440" height="416">
     </picture>
-    <figcaption>Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.7's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</figcaption>
+    <figcaption><span class="wide-only">Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.7's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</span><span class="narrow-only">Issue security leaves Grace out. Own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</span></figcaption>
   </figure>
 
   <ul class="benefits">
@@ -135,7 +158,7 @@
   <p>Reads configuration, not deliveries; every answer lists what it cannot see. Company-managed projects only: team-managed projects get Cannot tell, with the reason. Jira Service Management portal customers' emails are not read. Jira admins, English. Your own account must be able to open the issue, security level included. <a href="quick-start.html">Quick start</a>.</p>
 
   <h2 id="tested">How we tested</h2>
-  <p>On Linux, outside Jira, on version 1.2.7: 239 automated tests against a simulated Jira Cloud site; 237 pass and 2 are marked to do (the app is not registered with Atlassian yet; one older check was replaced by the 500-members-a-run group cap). Every request and response is checked against Atlassian's published Jira Cloud API specification. <strong>Untested so far:</strong> a check on a live Jira site, and Windows or macOS browsers.</p>
+  <p>On Linux, outside Jira, on version 1.2.7: 239 automated tests against a simulated Jira Cloud site; 237 pass and 2 are marked to do (the app is not registered yet; one old check was replaced). A 70-case run on a live Jira site is written and has not run yet. Every request and response is checked against Atlassian's published Jira Cloud API specification. <strong>Untested so far:</strong> a check on a live Jira site, and Windows or macOS browsers.</p>
 
   <h2 id="privacy">Privacy and support</h2>
   <p>No external hosts, 23 read-only permissions, nothing stored about people or issues, no telemetry (<a href="../privacy.html">privacy</a>). Support: <a href="mailto:support@ochrestack.com">support@ochrestack.com</a>. We answer every message, usually within one business day.</p>
