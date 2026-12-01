@@ -20,32 +20,38 @@
   * { box-sizing: border-box; }
   body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
   header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-  header { display: flex; align-items: center; gap: 14px; padding-top: 40px; }
+  header { display: flex; align-items: center; gap: 14px; padding-top: 24px; }
   header img { width: 36px; height: 36px; }
   header a { color: var(--ink); text-decoration: none; font-weight: 600; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 40px 0 8px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 20px 0 6px; }
   h2 { font-size: 20px; margin-top: 40px; }
   h3 { font-size: 17px; margin: 24px 0 4px; }
   p, li { max-width: 64ch; }
-  .sub { font-size: 19px; color: var(--muted); margin-top: 0; }
+  .sub { font-size: 18px; line-height: 1.45; color: var(--muted); margin: 0 0 12px; }
   .box { background: #fff; border: 1px solid #E6DED3; border-radius: 10px; padding: 18px 22px; margin: 24px 0; }
   .box.warn { border-color: var(--ochre); }
   table { border-collapse: collapse; margin: 16px 0; width: 100%; font-size: 15px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E6DED3; vertical-align: top; }
   th { color: var(--muted); font-weight: 600; }
   a { color: var(--ochre-text); }
-  .buy { margin: 18px 0 8px; }
-  .buy p { margin: 0 0 10px; }
-  .buy .price { font-size: 19px; }
+  .buy { margin: 12px 0 8px; }
+  .buy p { margin: 0 0 8px; }
+  .buy .price { font-size: 18px; line-height: 1.4; }
   .button { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; }
   .button:hover, .button:focus { background: var(--ochre-text); }
   .button.pending, .button.pending:hover { background: var(--muted); cursor: default; }
   .note { font-size: 15px; color: var(--muted); }
+  .buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0 0 8px; }
+  .buy-row p { margin: 0; max-width: none; }
+  .buy-row p.note { flex: 1 1 180px; line-height: 1.35; }
+  .buy .fine { max-width: none; line-height: 1.45; }
   figure { margin: 28px 0; }
   figure img { width: 100%; height: auto; border: 1px solid #E6DED3; border-radius: 10px; background: #FAF7F2; display: block; }
   figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
-  .benefits { padding-left: 20px; }
-  .benefits li { margin: 8px 0; }
+  .benefits { padding-left: 20px; margin: 12px 0; }
+  .benefits li { margin: 4px 0; max-width: none; font-size: 16px; line-height: 1.45; }
+  #answer { margin: 12px 0; }
+  #answer figcaption { margin-top: 6px; line-height: 1.4; }
   figure img.shot { background: #fff; }
   .slots { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
   .slots figure { flex: 1 1 260px; margin: 0; }
@@ -58,7 +64,13 @@
   details { margin: 8px 0 24px; font-size: 15px; color: var(--muted); }
   summary { cursor: pointer; }
   @media (max-width: 600px) {
-    h1 { margin-top: 28px; }
+    h1 { margin-top: 14px; font-size: 26px; }
+    .sub { font-size: 16px; }
+    #answer figcaption { font-size: 14px; }
+    .benefits { padding-left: 18px; }
+    .benefits li { font-size: 15px; line-height: 1.4; }
+    .buy .price { font-size: 16px; }
+    .button { padding: 9px 16px; }
     .wide-only { display: none; }
     .narrow-only { display: block; }
     table { font-size: 14px; }
@@ -79,24 +91,27 @@
 
   <figure id="answer">
     <picture>
-      <source media="(max-width: 600px)" srcset="img/answer-grace-narrow.png" width="800" height="1304">
-      <img class="shot" src="img/answer-grace.png" alt="Heedpath's answer screen: Heedpath check: LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated. Person: Grace Okafor, with her email address. Answer: Not notified by the scheme. Deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level Internal only. Below it the scheme lines (Current Assignee does not include her, All Watchers includes her), Access to LOG-215 (cannot browse) and Account (active, with Jira product access)." width="1440" height="928">
+      <source media="(max-width: 600px)" srcset="img/answer-grace-narrow-top.png" width="800" height="440">
+      <img class="shot" src="img/answer-grace-top.png" alt="The top of Heedpath's answer screen: Heedpath check: LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated. Person: Grace Okafor, with her email address. Notification scheme: Larkfield Service Notifications. Answer: Not notified by the scheme. On wide screens the picture goes on to the deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level Internal only." width="1440" height="416">
     </picture>
-    <figcaption>Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.5's own screen on Larkfield Logistics, our sample site, not yet inside Jira (<a href="quick-start.html#reading">the answer as text</a>).</figcaption>
+    <figcaption>Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.5's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</figcaption>
   </figure>
 
   <ul class="benefits">
     <li><strong>“Why didn't they get the email?”</strong> Notified, Not notified or Cannot tell, and why.</li>
-    <li><strong>“Some team members are notified and some not.”</strong> Who gets this lists everyone an event reaches, and who drops out.</li>
+    <li><strong>“Some team members are notified and some not.”</strong> Who gets this lists who is reached, and who drops out.</li>
     <li><strong>“We need to confirm it to the client.”</strong> Copy answer puts it in the ticket as plain text.</li>
   </ul>
 
   <div class="buy">
-    <p class="price"><strong>Free for up to 10 users. Then, per user per month: $0.20 for 11–100 users, $0.10 for 101–250, $0.06 for 251–1,000, $0.04 above 1,000.</strong> 15 users, annual: $30 (ten times the monthly price). One edition; Atlassian bills it.</p>
+    <p class="price"><strong>Free for up to 10 users, then $0.20 per user per month for 11–100 users.</strong> One edition; Atlassian bills it.</p>
     <!-- Until the listing URL exists the button stays as it is. When Atlassian approves the listing: set href to the listing URL, drop class "pending" and the onclick, and remove the note. -->
-    <p><a class="button pending" id="buy" href="#" aria-describedby="buy-note" onclick="return false;">Get it on the Atlassian Marketplace</a></p>
-    <p class="note" id="buy-note">Listing in review: not on the Atlassian Marketplace yet.</p>
+    <div class="buy-row">
+      <p><a class="button pending" id="buy" href="#" aria-describedby="buy-note" onclick="return false;">Get it on the Atlassian Marketplace</a></p>
+      <p class="note" id="buy-note">Listing in review: not on the Atlassian Marketplace yet.</p>
+    </div>
     <p class="fine">Jira Cloud, for Jira admins · 237 automated tests pass on version 1.2.5, outside Jira (<a href="#tested">what is and is not tested</a>) · commercial licence, no source code · read-only · <a href="mailto:support@ochrestack.com">support@ochrestack.com</a></p>
+    <p class="fine">Above 100 users: $0.10 for 101–250, $0.06 for 251–1,000, $0.04 above 1,000. 15 users, annual: $30 (ten times the monthly price).</p>
   </div>
 
   <h2 id="how">How it works</h2>
