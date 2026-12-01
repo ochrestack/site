@@ -40,7 +40,7 @@
 </header>
 <main>
   <h1>Heedpath quick start</h1>
-  <p>Your first notification check. Back to the <a href="index.html">product page</a>. The answer and the pictures are Heedpath 1.2.5's own, on Larkfield Logistics, our sample site; screenshots from inside Jira follow in the dashed boxes.</p>
+  <p>Back to the <a href="index.html">product page</a>. The answer and the pictures are Heedpath 1.2.6's own, on Larkfield Logistics, our sample site; screenshots from inside Jira follow in the dashed boxes.</p>
 
   <h2 id="install">Install</h2>
   <ol>
@@ -48,7 +48,7 @@
     <li>A site admin approves its access: 23 read-only Jira permissions, none that write.</li>
     <li>Open <strong>Jira settings &gt; Apps &gt; Heedpath</strong>.</li>
   </ol>
-  <p>You need the <strong>Administer Jira</strong> global permission. Anyone else gets: “This check needs the Administer Jira global permission, and your account does not have it. Ask a Jira admin to run the check.”</p>
+  <p>You need the <strong>Administer Jira</strong> global permission. Anyone else gets: “This check needs the Administer Jira global permission, and your account does not have it. Ask a Jira admin to run the check.” Your own account must also be able to open the issue: Browse Projects and, if the issue has a security level, a place in it.</p>
   <figure class="slot" id="shot-10">
     <div class="slot-box" role="img" aria-label="Screenshot to follow: a non-admin opening the Heedpath admin page: the refusal This check needs the Administer Jira global permission, and your account does not have it">Screenshot to follow: the refusal, inside Jira</div>
     <figcaption>Admins only: anyone else gets a plain refusal.</figcaption>
@@ -60,18 +60,18 @@
     <li>Choose the <strong>Person</strong>: type a name. For a deactivated account, paste its account ID, because Jira's people search lists active accounts only (in admin.atlassian.com, <strong>Directory &gt; Users</strong>, the ID is the last part of the person's address).
       <figure id="person-screen">
         <div class="scroll-x"><img class="wide" src="img/person-deactivated.png" alt="Heedpath's Person field after typing Sofia, a deactivated account: the hint says Jira's user search lists active accounts only and that the account ID is in admin.atlassian.com, Directory &gt; Users, the last part of the page's address; below it: No active account found. A deactivated account is not listed: paste its account ID instead." width="1424" height="304" loading="lazy"></div>
-        <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Searching for Sofia, whose account is deactivated. Heedpath's own screen, 1.2.5, sample site.</figcaption>
+        <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Searching for Sofia, whose account is deactivated. Heedpath's own screen, 1.2.6, sample site.</figcaption>
       </figure>
     </li>
     <li>Choose the <strong>Event</strong> from the scheme's own list, and press <strong>Check</strong>.</li>
   </ol>
   <figure id="answer-screen">
     <div class="scroll-x"><img class="wide" src="img/answer-grace.png" alt="Heedpath's answer screen for LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated: Person: Grace Okafor with her email address; Answer: Not notified by the scheme; the deciding line names All Watchers and issue security level Internal only; then the scheme lines, Access to LOG-215 and Account" width="1440" height="928" loading="lazy"></div>
-    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Watching is not enough: issue security level “Internal only” leaves Grace out. Heedpath's own screen, 1.2.5, sample site.</figcaption>
+    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Watching is not enough: issue security level “Internal only” leaves Grace out. Heedpath's own screen, 1.2.6, sample site.</figcaption>
   </figure>
 
   <h2 id="reading">Reading the answer</h2>
-  <p>The top of the answer for Grace, as <strong>Copy answer</strong> gives it. Person is the name with the email address, or the account ID.</p>
+  <p>The top of the answer for Grace, as <strong>Copy answer</strong> gives it.</p>
   <pre class="answer">Heedpath check: LOG-215 "Refund for damaged crate" · Grace Okafor · Issue Updated
 Person: Grace Okafor (logistics-alerts@larkfield.example)
 Notification scheme: Larkfield Service Notifications (project LOG)
@@ -89,7 +89,7 @@ Deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace 
   <p><strong>Change made by</strong> is optional. Only the Current User line needs it, because that line includes only the person who makes the change; without it, an answer that depends on that line is Cannot tell.</p>
 
   <h2 id="all-events">2. All events</h2>
-  <p>With an issue and a person chosen, press <strong>All events</strong>. Every event of the project's notification scheme is listed in the scheme's order, each with its answer and deciding line, so you see what the person will and will not hear about on that issue.</p>
+  <p>With an issue and a person chosen, press <strong>All events</strong>. Every event of the project's notification scheme is listed in the scheme's order, each with its answer and deciding line.</p>
   <figure class="slot" id="shot-7">
     <div class="slot-box" role="img" aria-label="Screenshot to follow: All events for Lena Brandt on LOG-214: a table of every event in the scheme with Notified by the scheme, Not notified by the scheme or Cannot tell and the deciding line per row, including Issue Assigned as Cannot tell because Current User needs Change made by">Screenshot to follow: All events, inside Jira</div>
     <figcaption>Everything one person will and will not hear about on one issue.</figcaption>
@@ -99,11 +99,11 @@ Deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace 
   <p>With an issue and an event chosen, press <strong>Who gets this</strong>. Each person is listed once, with every line that includes them, then checked for account and access, 40 people per step. People who cannot browse the issue, or whose account is deactivated, a customer or app account, or without Jira product access, are marked as dropped, with the reason. Groups over 100 members are shown by count; <strong>Show members</strong> lists up to 500 per run, and the headline says how many were listed.</p>
   <figure id="large-group-screen">
     <div class="scroll-x"><img class="wide" src="img/who-gets-large-group.png" alt="Heedpath's Who gets this screen for Issue Created on LOG-214: 5 people notified by the scheme, 0 dropped (5 listed). Not checked yet: group larkfield-staff (1,240 members); use Show members. Five people listed with their lines, then Large groups (listed by count): group larkfield-staff has 1,240 members; Show members lists up to 500 and checks each one, which uses Jira API quota, about 5 points a person; with a Show members button." width="1424" height="912" loading="lazy"></div>
-    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>A group of 1,240 people on the Issue Created line, before Show members. Heedpath's own screen, 1.2.5, sample site.</figcaption>
+    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>A group of 1,240 people on the Issue Created line, before Show members. Heedpath's own screen, 1.2.6, sample site.</figcaption>
   </figure>
   <figure id="who-screen">
     <div class="scroll-x"><img class="wide" src="img/who-gets-this.png" alt="Heedpath's Who gets this screen for Issue Commented on LOG-214: Tom Field, Ana Ruiz, Lena Brandt, Omar Haddad and Marcus Webb notified by the scheme, each with their lines; Sofia Marin, watching, marked Dropped: account is deactivated" width="1424" height="950" loading="lazy"></div>
-    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Who gets Issue Commented on LOG-214, and why Sofia drops out. Heedpath's own screen, 1.2.5, sample site.</figcaption>
+    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Who gets Issue Commented on LOG-214, and why Sofia drops out. Heedpath's own screen, 1.2.6, sample site.</figcaption>
   </figure>
 
   <h2 id="from-the-issue">4. From the issue</h2>
@@ -114,7 +114,7 @@ Deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace 
   </figure>
 
   <h2 id="cannot-tell">When the answer is Cannot tell</h2>
-  <p>Heedpath does not guess. When Jira does not return something the answer depends on, it says Cannot tell and names the reason: a team-managed project (it has no notification scheme); a notification scheme or product access Jira did not return; Current User with Change made by empty; or your own account cannot see the watchers (View Voters and Watchers) or cannot open the issue.</p>
+  <p>When Jira does not return something the answer depends on, it says Cannot tell and names the reason: a team-managed project (it has no notification scheme); a notification scheme or product access Jira did not return; Current User with Change made by empty; or your own account cannot see the watchers (View Voters and Watchers) or cannot open the issue.</p>
 
   <h2 id="limits">What Heedpath cannot see, and other limits</h2>
   <ul>
