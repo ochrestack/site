@@ -53,9 +53,6 @@
   #answer { margin: 12px 0; }
   #answer figcaption { margin-top: 6px; line-height: 1.4; }
   figure img.shot { background: #fff; }
-  .slots { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
-  .slots figure { flex: 1 1 260px; margin: 0; }
-  .slot-box { border: 2px dashed #CDBFAE; border-radius: 10px; background: #fff; padding: 20px 16px; min-height: 110px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: var(--muted); }
   .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .swipe { display: none; }
   @media (max-width: 600px) { .scroll-x img.wide { width: 712px; max-width: none; } .swipe { display: inline; } }
@@ -94,7 +91,7 @@
       <source media="(max-width: 600px)" srcset="img/answer-grace-narrow-top.png" width="800" height="440">
       <img class="shot" src="img/answer-grace-top.png" alt="The top of Heedpath's answer screen: Heedpath check: LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated. Person: Grace Okafor, with her email address. Notification scheme: Larkfield Service Notifications. Answer: Not notified by the scheme. On wide screens the picture goes on to the deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level Internal only." width="1440" height="416">
     </picture>
-    <figcaption>Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.6's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</figcaption>
+    <figcaption>Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.7's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</figcaption>
   </figure>
 
   <ul class="benefits">
@@ -104,14 +101,14 @@
   </ul>
 
   <div class="buy">
-    <p class="price"><strong>Free for up to 10 users, then $0.20 per user per month for 11–100 users.</strong> One edition; Atlassian bills it.</p>
+    <p class="price"><strong>Free for up to 10 users, then per user per month: $0.20 (11–100), $0.10 (101–250), $0.06 (251–1,000), $0.04 (over 1,000).</strong></p>
     <!-- Until the listing URL exists the button stays as it is. When Atlassian approves the listing: set href to the listing URL, drop class "pending" and the onclick, and remove the note. -->
     <div class="buy-row">
-      <p><a class="button pending" id="buy" href="#" aria-describedby="buy-note" onclick="return false;">Get it on the Atlassian Marketplace</a></p>
-      <p class="note" id="buy-note">Listing in review: not on the Atlassian Marketplace yet.</p>
+      <p><a class="button pending" id="buy" href="#" aria-describedby="buy-note" title="Heedpath is not on the Atlassian Marketplace yet, so this button does nothing until the listing is live." onclick="return false;">Get it on the Atlassian Marketplace</a></p>
+      <p class="note" id="buy-note">Not on the Atlassian Marketplace yet.</p>
     </div>
-    <p class="fine">Jira Cloud, for Jira admins · 237 automated tests pass on version 1.2.6, outside Jira (<a href="#tested">what is and is not tested</a>) · commercial license, no source code · read-only · <a href="mailto:support@ochrestack.com">support@ochrestack.com</a></p>
-    <p class="fine">Above 100 users: $0.10 for 101–250, $0.06 for 251–1,000, $0.04 above 1,000.</p>
+    <p class="fine">Jira Cloud, for Jira admins · 239 automated tests outside Jira, 237 pass and 2 are marked to do (<a href="#tested">what is and is not tested</a>) · commercial license, no source code · read-only · <a href="mailto:support@ochrestack.com">support@ochrestack.com</a></p>
+    <p class="fine">One edition. Atlassian bills it and handles refunds under the Marketplace's own policy.</p>
   </div>
 
   <h2 id="how">How it works</h2>
@@ -131,21 +128,6 @@
     <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Who gets Issue Commented on LOG-214, and why Sofia does not.</figcaption>
   </figure>
 
-  <h2 id="in-jira">Inside Jira</h2>
-  <p>Screenshots from a live Jira site follow.</p>
-  <div class="slots">
-    <figure id="shot-1">
-      <div class="slot-box" role="img" aria-label="Screenshot to follow: Heedpath in Jira settings, LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated: Answer: Not notified by the scheme; the deciding line names All Watchers and issue security level Internal only; the Access and Account lines; the top of What Heedpath cannot see">Screenshot to follow: the answer, inside Jira</div>
-      <figcaption>The answer for Grace, in Jira.</figcaption>
-    </figure>
-    <figure id="shot-4">
-      <div class="slot-box" role="img" aria-label="Screenshot to follow: left, Jira's notification scheme page for Larkfield Service Notifications with the Issue Resolved row; right, Heedpath for Lena Brandt on LOG-215, Issue Resolved: Notified by the scheme, deciding line All Watchers: watching LOG-215, allowed by issue security level Internal only">Screenshot to follow: the scheme page beside the answer</div>
-      <figcaption>Jira's scheme page beside the answer.</figcaption>
-    </figure>
-  </div>
-  <!-- Final markup for each slot, once Colin's capture is saved in img/ (names and alt text in the shot list of status.md, "Product page"):
-       replace the slot-box div by the picture itself (alt text = the box's aria-label without "Screenshot to follow:", 1840 x 900) and drop the "follow" sentence above when all are in. -->
-
   <h2 id="scope">What Jira already does</h2>
   <p>Jira already lets an admin find the answer by hand: open the project's notification scheme, read the event's row, then check the person against each entry (role members on the People page, group members in user management, the issue's watchers, custom field values), then check their access with the Permission helper. Atlassian's own recommendation since the 2024 removal is to log in as the person and look at their notification settings. For one simple case on a small site that is enough. Heedpath does the whole chain in one answer.</p>
 
@@ -153,7 +135,7 @@
   <p>Reads configuration, not deliveries; every answer lists what it cannot see. Company-managed projects only: team-managed projects get Cannot tell, with the reason. Jira Service Management portal customers' emails are not read. Jira admins, English. Your own account must be able to open the issue, security level included. <a href="quick-start.html">Quick start</a>.</p>
 
   <h2 id="tested">How we tested</h2>
-  <p>On Linux, outside Jira: 237 automated tests pass on version 1.2.6 against a simulated Jira Cloud site, and every request and response is checked against Atlassian's published Jira Cloud API specification. <strong>Untested so far:</strong> a check on a live Jira site, and Windows or macOS browsers.</p>
+  <p>On Linux, outside Jira, on version 1.2.7: 239 automated tests against a simulated Jira Cloud site; 237 pass and 2 are marked to do (the app is not registered with Atlassian yet; one older check was replaced by the 500-members-a-run group cap). Every request and response is checked against Atlassian's published Jira Cloud API specification. <strong>Untested so far:</strong> a check on a live Jira site, and Windows or macOS browsers.</p>
 
   <h2 id="privacy">Privacy and support</h2>
   <p>No external hosts, 23 read-only permissions, nothing stored about people or issues, no telemetry (<a href="../privacy.html">privacy</a>). Support: <a href="mailto:support@ochrestack.com">support@ochrestack.com</a>. We answer every message, usually within one business day.</p>
