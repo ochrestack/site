@@ -114,7 +114,7 @@
       <source media="(max-width: 600px)" srcset="img/answer-grace-narrow-top.png" width="800" height="440">
       <img class="shot" src="img/answer-grace-top.png" alt="The top of Heedpath's answer screen: Heedpath check: LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated. Person: Grace Okafor, with her email address. Notification scheme: Larkfield Service Notifications. Answer: Not notified by the scheme. On wide screens the picture goes on to the deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level Internal only." width="1440" height="416">
     </picture>
-    <figcaption><span class="wide-only">Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.7's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</span><span class="narrow-only">Issue security leaves Grace out. Own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</span></figcaption>
+    <figcaption><span class="wide-only">Grace watches LOG-215, but issue security leaves her out. Heedpath 1.2.8's own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</span><span class="narrow-only">Issue security leaves Grace out. Own screen, sample site, not yet inside Jira (<a href="quick-start.html#reading">the whole answer</a>).</span></figcaption>
   </figure>
 
   <ul class="benefits">
@@ -130,7 +130,7 @@
       <p><a class="button pending" id="buy" href="#" aria-describedby="buy-note" title="Heedpath is not on the Atlassian Marketplace yet, so this button does nothing until the listing is live." onclick="return false;">Get it on the Atlassian Marketplace</a></p>
       <p class="note" id="buy-note">Not on the Atlassian Marketplace yet.</p>
     </div>
-    <p class="fine">Jira Cloud, for Jira admins · 239 automated tests outside Jira, 237 pass and 2 are marked to do (<a href="#tested">what is and is not tested</a>) · commercial license, no source code · read-only · <a href="mailto:support@ochrestack.com">support@ochrestack.com</a></p>
+    <p class="fine">Jira Cloud, for Jira admins · 239 automated tests outside Jira, 238 pass and 1 is marked to do; 70 of 70 backend cases matched on a live site (<a href="#tested">what is and is not tested</a>) · commercial license, no source code · read-only · <a href="mailto:support@ochrestack.com">support@ochrestack.com</a></p>
     <p class="fine">One edition. Atlassian bills it and handles refunds under the Marketplace's own policy.</p>
   </div>
 
@@ -152,13 +152,13 @@
   </figure>
 
   <h2 id="scope">What Jira already does</h2>
-  <p>Jira already lets an admin find the answer by hand: open the project's notification scheme, read the event's row, then check the person against each entry (role members on the People page, group members in user management, the issue's watchers, custom field values), then check their access with the Permission helper. Atlassian's own recommendation since the 2024 removal is to log in as the person and look at their notification settings. For one simple case on a small site that is enough. Heedpath does the whole chain in one answer.</p>
+  <p>Jira already lets an admin find the answer by hand: open the project's notification scheme, read the event's row, then check the person against each entry, then check their access with the Permission helper. Atlassian's own recommendation since the 2024 removal is to log in as the person and look at their notification settings. For one simple case on a small site that is enough. Heedpath does the whole chain in one answer.</p>
 
   <h2 id="limits">Known limits</h2>
   <p>Reads configuration, not deliveries; every answer lists what it cannot see. Company-managed projects only: team-managed projects get Cannot tell, with the reason. Jira Service Management portal customers' emails are not read. Jira admins, English. Your own account must be able to open the issue, security level included. <a href="quick-start.html">Quick start</a>.</p>
 
   <h2 id="tested">How we tested</h2>
-  <p>On Linux, outside Jira, on version 1.2.7: 239 automated tests against a simulated Jira Cloud site; 237 pass and 2 are marked to do (the app is not registered yet; one old check was replaced). A 70-case run on a live Jira site is written and has not run yet. Every request and response is checked against Atlassian's published Jira Cloud API specification. <strong>Untested so far:</strong> a check on a live Jira site, and Windows or macOS browsers.</p>
+  <p>On Linux, outside Jira, on version 1.2.8: 239 automated tests against a simulated Jira Cloud site; 238 pass and 1 is marked to do. On 2026-12-01 the app was deployed and installed on a live Jira Cloud site, and its backend answered 70 of 70 prepared cases and 6 of 6 lists as expected; that run calls the backend directly and did not open the screen. Every request and response is checked against Atlassian's published Jira Cloud API specification. <strong>Untested so far:</strong> Heedpath's own screen inside Jira in a browser, and Windows or macOS browsers.</p>
 
   <h2 id="privacy">Privacy and support</h2>
   <p>No external hosts, 23 read-only permissions, nothing stored about people or issues, no telemetry (<a href="../privacy.html">privacy</a>). Support: <a href="mailto:support@ochrestack.com">support@ochrestack.com</a>. We answer every message, usually within one business day.</p>
