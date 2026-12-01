@@ -24,6 +24,11 @@
   figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
   .box { background: #fff; border: 1px solid #E6DED3; border-radius: 10px; padding: 14px 20px; margin: 20px 0; }
   .answer { margin: 0; padding: 14px 18px; background: #fff; border: 1px solid #E6DED3; border-left: 3px solid var(--ochre); border-radius: 10px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .swipe { display: none; }
+  @media (max-width: 600px) { .scroll-x img.wide { width: 712px; max-width: none; } .swipe { display: inline; } }
+  .slot { margin: 20px 0; }
+  .slot-box { border: 2px dashed #CDBFAE; border-radius: 10px; background: #fff; padding: 18px 16px; text-align: center; font-weight: 600; color: var(--muted); }
   footer { margin-top: 72px; padding-bottom: 48px; color: var(--muted); font-size: 15px; }
   footer a { margin-right: 18px; }
 </style>
@@ -35,125 +40,105 @@
 </header>
 <main>
   <h1>Heedpath quick start</h1>
-  <p>Your first notification check in Jira Cloud, and how to read the answer. Back to the <a href="index.html">Heedpath product page</a>. The images and the answer text below are real: Heedpath 1.2.2's own screen and its Copy answer text, from the shipped build, on Larkfield Logistics, our sample site. Heedpath has not yet run on a live Jira site, so there are no pictures of it inside Jira yet; until you can install it, <a href="#by-hand">check it by hand</a>.</p>
+  <p>Your first notification check. Back to the <a href="index.html">product page</a>. The answer and the pictures are Heedpath 1.2.5's own, on Larkfield Logistics, our sample site; screenshots from inside Jira follow in the dashed boxes. Until you can install it, <a href="#by-hand">check it by hand</a>.</p>
 
   <h2 id="install">Install</h2>
   <ol>
-    <li>When the listing is live on the Atlassian Marketplace (it is not yet): in Jira, open <strong>Jira settings &gt; Apps &gt; Explore more apps</strong>, search for <em>Heedpath</em>, and choose <strong>Try it free</strong> or <strong>Get it now</strong>.</li>
-    <li>A site admin approves Heedpath's access: 23 read-only Jira permissions (notification schemes, issues, watchers, projects, components, project roles, groups, users and permissions), none that write.</li>
+    <li>Listing in review: Heedpath is not on the Atlassian Marketplace yet. Once it is, open <strong>Jira settings &gt; Apps &gt; Explore more apps</strong>, search for <em>Heedpath</em> and choose <strong>Try it free</strong> or <strong>Get it now</strong>.</li>
+    <li>A site admin approves its access: 23 read-only Jira permissions, none that write.</li>
     <li>Open <strong>Jira settings &gt; Apps &gt; Heedpath</strong>.</li>
   </ol>
-  <p><strong>Before the listing: early access.</strong> Ask for it at <a href="mailto:support@ochrestack.com?subject=Heedpath%20early%20access">support@ochrestack.com</a>; once our first run on a live Jira site has passed, we send a free installation link for “Heedpath Early Access for Jira”. Open it, choose your site and approve the same access. When the listing is live, install the listed app and remove the early-access copy.</p>
-  <p>You need the <strong>Administer Jira</strong> global permission. Checking whether another person can browse an issue needs it in Jira, so anyone else gets: “This check needs the Administer Jira global permission, and your account does not have it. Ask a Jira admin to run the check.”</p>
+  <p>You need the <strong>Administer Jira</strong> global permission. Anyone else gets: “This check needs the Administer Jira global permission, and your account does not have it. Ask a Jira admin to run the check.”</p>
+  <figure class="slot" id="shot-10">
+    <div class="slot-box" role="img" aria-label="Screenshot to follow: a non-admin opening the Heedpath admin page: the refusal This check needs the Administer Jira global permission, and your account does not have it">Screenshot to follow: the refusal, inside Jira</div>
+    <figcaption>Admins only: anyone else gets a plain refusal.</figcaption>
+  </figure>
 
   <h2 id="by-hand">Check it by hand today</h2>
-  <p>Until Heedpath can be installed, this is Jira's own route through the same chain, for one person, one event and one issue in a company-managed project. Heedpath does these steps in one answer.</p>
+  <p>Jira's own route for one person, one event and one issue in a company-managed project; Heedpath does it in one answer.</p>
   <ol>
-    <li><strong>The scheme row.</strong> In the project, open <strong>Project settings &gt; Notifications</strong> and find the event's row: those are the only lines that can send it.</li>
-    <li><strong>Each line.</strong> Check the person against each entry, for example Reporter, Current Assignee and All Watchers on the issue itself; a project role under <strong>Project settings &gt; People</strong> (members can come in through a group); a group under <strong>Directory &gt; Groups</strong> in admin.atlassian.com; a user or group custom field in that field's value on the issue. Current User is only the person who makes the change.</li>
-    <li><strong>Access.</strong> Jira emails only people who can see the issue: check Browse Projects for the person and the issue with Jira's <strong>Permission helper</strong>, and if the issue has a <strong>Security Level</strong>, check the person is in that level.</li>
-    <li><strong>The account.</strong> In admin.atlassian.com, <strong>Directory &gt; Users</strong>, open the person: is the account active, and does it have Jira access? A Jira Service Management customer gets the service project's Customer notifications, never the notification scheme.</li>
-    <li><strong>Their own settings.</strong> The person's notification settings can turn the email off; Atlassian's route is to log in as them, or ask them, and look.</li>
-    <li><strong>Comments.</strong> A comment restricted to a role or group is emailed only to the people in it.</li>
+    <li>Open <strong>Project settings &gt; Notifications</strong> and read the event's row: those are the only lines that can send it.</li>
+    <li>Check the person against the lines: the issue's Reporter, Current Assignee and watchers; roles under <strong>Project settings &gt; People</strong>; groups in admin.atlassian.com.</li>
+    <li>Check access with Jira's <strong>Permission helper</strong> and the issue's <strong>Security Level</strong>: Jira emails only people who can see the issue.</li>
+    <li>Check the account under <strong>Directory &gt; Users</strong>, then log in as the person and read their own notification settings, which can turn the email off.</li>
   </ol>
 
   <h2 id="check">1. Check one person</h2>
   <ol>
-    <li>Type the issue key, for example <code>LOG-215</code>, and press <strong>Load issue</strong>. Heedpath shows the issue's summary, project and notification scheme. Use the key, not the numeric issue ID.</li>
-    <li>Choose the <strong>Person</strong>: type a name. For a deactivated account, paste its account ID, because Jira's people search lists active accounts only. To find the ID: in admin.atlassian.com, open <strong>Directory &gt; Users</strong> and the person; the ID is the last part of the page's address.
+    <li>Type the issue key, for example <code>LOG-215</code>, and press <strong>Load issue</strong>. Use the key, not the numeric issue ID.</li>
+    <li>Choose the <strong>Person</strong>: type a name. For a deactivated account, paste its account ID, because Jira's people search lists active accounts only (in admin.atlassian.com, <strong>Directory &gt; Users</strong>, the ID is the last part of the person's address).
       <figure id="person-screen">
-        <img src="img/person-deactivated.png" alt="Heedpath's Person field after typing Sofia, a deactivated account: the hint says Jira's user search lists active accounts only and that the account ID is in admin.atlassian.com, Directory > Users, the last part of the page's address; below it: No active account found. A deactivated account is not listed: paste its account ID instead." width="1424" height="304" loading="lazy">
-        <figcaption>Searching for Sofia, whose account is deactivated. Heedpath's own screen, 1.2.2, sample site.</figcaption>
+        <div class="scroll-x"><img class="wide" src="img/person-deactivated.png" alt="Heedpath's Person field after typing Sofia, a deactivated account: the hint says Jira's user search lists active accounts only and that the account ID is in admin.atlassian.com, Directory &gt; Users, the last part of the page's address; below it: No active account found. A deactivated account is not listed: paste its account ID instead." width="1424" height="304" loading="lazy"></div>
+        <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Searching for Sofia, whose account is deactivated. Heedpath's own screen, 1.2.5, sample site.</figcaption>
       </figure>
     </li>
     <li>Choose the <strong>Event</strong> from the scheme's own list, and press <strong>Check</strong>.</li>
   </ol>
   <figure id="answer-screen">
-    <img src="img/answer-grace.png" alt="Heedpath's answer screen for LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated: Answer: Not notified by the scheme; the deciding line names All Watchers and issue security level Internal only; then the scheme lines, Access to LOG-215 and Account" width="1440" height="880" loading="lazy">
-    <figcaption>Watching is not enough: issue security level “Internal only” leaves Grace out. Heedpath's own screen, 1.2.2, sample site.</figcaption>
+    <div class="scroll-x"><img class="wide" src="img/answer-grace.png" alt="Heedpath's answer screen for LOG-215 Refund for damaged crate, Grace Okafor, Issue Updated: Person: Grace Okafor with her email address; Answer: Not notified by the scheme; the deciding line names All Watchers and issue security level Internal only; then the scheme lines, Access to LOG-215 and Account" width="1440" height="928" loading="lazy"></div>
+    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Watching is not enough: issue security level “Internal only” leaves Grace out. Heedpath's own screen, 1.2.5, sample site.</figcaption>
   </figure>
 
   <h2 id="reading">Reading the answer</h2>
-  <p>This is the whole answer for Grace, as <strong>Copy answer</strong> gives it:</p>
+  <p>The top of the answer for Grace, as <strong>Copy answer</strong> gives it. Person is the name with the email address, or the account ID.</p>
   <pre class="answer">Heedpath check: LOG-215 "Refund for damaged crate" · Grace Okafor · Issue Updated
+Person: Grace Okafor (logistics-alerts@larkfield.example)
 Notification scheme: Larkfield Service Notifications (project LOG)
 
 Answer: Not notified by the scheme
 Deciding line: All Watchers: watching LOG-215, but cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level "Internal only". Jira notifies only people who can see the issue.
 
-Scheme lines for Issue Updated
-- Does not include · Current Assignee: LOG-215 has no assignee
-- Includes · All Watchers: watching LOG-215
-
-Access to LOG-215
-- Cannot browse LOG-215: Grace Okafor has Browse Projects in project LOG, but is not allowed by issue security level "Internal only". Jira notifies only people who can see the issue.
-
-Account
-- Account is active and has Jira product access.
-
-What Heedpath cannot see
-- The person's own notification settings, which can turn these emails off. Atlassian's route: log in as the user and open their notification settings, as Atlassian recommends since it removed the Notification Helper.
-- Whether an email reached the person: suppressed, bounced or delivered. Atlassian's route: Atlassian Support can check the email suppression list and clear a suppressed address.
-- @mention and share emails, which Jira sends outside the notification scheme. Atlassian's route: log in as the user and check their notification settings for mentions.
-- Jira Service Management customer notifications (emails to portal customers). Heedpath does say when the person has a customer account, because the notification scheme never emails those. Atlassian's route: the service project's Customer notifications settings.
-- Which event a workflow transition fires. Each transition fires the event named in its "Fire a Generic Event" or "Fire an event" post function, so a resolve transition can fire Generic Event instead of Issue Resolved; Heedpath answers for the event you pick and does not read workflows. Jira's route: Project settings > Workflows, edit the transition and open its Post functions.
-"Notified by the scheme" means the notification scheme sends this event to the person, they can browse the issue, and their account is active, is not a customer account and has Jira product access. It is not a record of an email. Heedpath checks the configuration as it is now, not as it was when an earlier change happened.</pre>
+[… then the scheme lines, access, account, and what Heedpath cannot see, each with Atlassian's or Jira's route to check it]</pre>
   <ul>
-    <li><strong>Answer</strong> is one of <strong>Notified by the scheme</strong>, <strong>Not notified by the scheme</strong> or <strong>Cannot tell</strong>.</li>
-    <li><strong>Deciding line</strong> is the reason in one sentence. When a line includes the person, it is the first such line; when access or the account rules them out, it says so.</li>
-    <li><strong>Scheme lines</strong> lists every line of the event's row in Jira's own words, with the fact that includes or excludes the person: “watching LOG-214”, “member of group support-eu”, “in project role Developers through group dev-team”.</li>
-    <li><strong>Access</strong> is Browse Projects, issue security included, because Jira notifies only people who can see the issue.</li>
-    <li><strong>Account</strong> says whether the account is active, whether it is a Jira Service Management customer account, and whether it has Jira product access. The notification scheme emails neither customers nor accounts without Jira product access, even when they can browse the project; customers' emails come from the service project's Customer notifications.</li>
-    <li>For comment events, the answer adds that a comment restricted to a role or group is emailed only to the people in it.</li>
+    <li><strong>Scheme lines</strong>: the event's row in Jira's own words, with the fact that includes or excludes the person: “watching LOG-214”, “member of group support-eu”, “in project role Developers through group dev-team”.</li>
+    <li><strong>Access</strong>: Browse Projects, issue security included. Jira notifies only people who can see the issue.</li>
+    <li><strong>Account</strong>: active or not, a Jira Service Management customer account, an app account, and Jira product access. The notification scheme emails none of the last three.</li>
   </ul>
-  <p><strong>Copy answer</strong> copies all of it as plain text for the ticket. If the browser blocks the clipboard, Heedpath shows the text in a box to select and copy.</p>
-
-  <h2 id="change-made-by">Change made by (optional)</h2>
-  <p>Only the <strong>Current User</strong> line needs it: that line includes only the person who makes the change. Fill in <strong>Change made by</strong> to check it. Without it, an answer that depends on that line is Cannot tell, unless the person cannot browse the issue or has an account Jira never emails: then the answer is Not notified by the scheme, whoever makes the change.</p>
+  <p><strong>Copy answer</strong> copies the whole answer as plain text for the ticket.</p>
+  <p><strong>Change made by</strong> is optional. Only the Current User line needs it, because that line includes only the person who makes the change; without it, an answer that depends on that line is Cannot tell.</p>
 
   <h2 id="all-events">2. All events</h2>
-  <p>With an issue and a person chosen, press <strong>All events</strong>. Every event of the project's notification scheme is listed in the scheme's order, each with its answer and deciding line, so you see what the person will and will not hear about on that issue. The table can be copied as text too.</p>
+  <p>With an issue and a person chosen, press <strong>All events</strong>. Every event of the project's notification scheme is listed in the scheme's order, each with its answer and deciding line, so you see what the person will and will not hear about on that issue.</p>
+  <figure class="slot" id="shot-7">
+    <div class="slot-box" role="img" aria-label="Screenshot to follow: All events for Lena Brandt on LOG-214: a table of every event in the scheme with Notified by the scheme, Not notified by the scheme or Cannot tell and the deciding line per row, including Issue Assigned as Cannot tell because Current User needs Change made by">Screenshot to follow: All events, inside Jira</div>
+    <figcaption>Everything one person will and will not hear about on one issue.</figcaption>
+  </figure>
 
   <h2 id="who-gets-this">3. Who gets this</h2>
-  <p>With an issue and an event chosen, press <strong>Who gets this</strong>. Heedpath lists the people first, each once with every line that includes them, then checks each person's account and access to the issue, 40 people per step, and fills in the last column; progress is shown. People are marked as dropped, with the reason, when they cannot browse the issue, their account is deactivated, it is a customer account, or it has no Jira product access. Groups over 1,000 members are shown by count, with a <strong>Show members</strong> button; until you press it, the headline names them as not checked yet, so the count above is never read as the whole answer.</p>
+  <p>With an issue and an event chosen, press <strong>Who gets this</strong>. Each person is listed once, with every line that includes them, then checked for account and access, 40 people per step. People who cannot browse the issue, or whose account is deactivated, a customer or app account, or without Jira product access, are marked as dropped, with the reason. Groups over 100 members are shown by count; <strong>Show members</strong> lists up to 500 per run, and the headline says how many were listed.</p>
   <figure id="large-group-screen">
-    <img src="img/who-gets-large-group.png" alt="Heedpath's Who gets this screen for Issue Created on LOG-214: 5 people notified by the scheme, 0 dropped (5 listed). Not checked yet: group larkfield-staff (1,240 members); use Show members. Five people listed with their lines, then Large groups (listed by count): group larkfield-staff has 1,240 members, with a Show members button." width="1424" height="884" loading="lazy">
-    <figcaption>A group of 1,240 people on the Issue Created line, before Show members: the headline says it is not checked yet. Heedpath's own screen, 1.2.2, sample site.</figcaption>
+    <div class="scroll-x"><img class="wide" src="img/who-gets-large-group.png" alt="Heedpath's Who gets this screen for Issue Created on LOG-214: 5 people notified by the scheme, 0 dropped (5 listed). Not checked yet: group larkfield-staff (1,240 members); use Show members. Five people listed with their lines, then Large groups (listed by count): group larkfield-staff has 1,240 members; Show members lists up to 500 and checks each one, which uses Jira API quota, about 5 points a person; with a Show members button." width="1424" height="912" loading="lazy"></div>
+    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>A group of 1,240 people on the Issue Created line, before Show members. Heedpath's own screen, 1.2.5, sample site.</figcaption>
   </figure>
   <figure id="who-screen">
-    <img src="img/who-gets-this.png" alt="Heedpath's Who gets this screen for Issue Commented on LOG-214: Tom Field, Ana Ruiz, Lena Brandt, Omar Haddad and Marcus Webb notified by the scheme, each with their lines; Sofia Marin, watching, marked Dropped: account is deactivated" width="1424" height="950" loading="lazy">
-    <figcaption>Everyone one event reaches, each with their lines, and who drops out, and why. Heedpath's own screen, 1.2.2, sample site.</figcaption>
+    <div class="scroll-x"><img class="wide" src="img/who-gets-this.png" alt="Heedpath's Who gets this screen for Issue Commented on LOG-214: Tom Field, Ana Ruiz, Lena Brandt, Omar Haddad and Marcus Webb notified by the scheme, each with their lines; Sofia Marin, watching, marked Dropped: account is deactivated" width="1424" height="950" loading="lazy"></div>
+    <figcaption><span class="swipe">Real size; swipe sideways for the rest. </span>Who gets Issue Commented on LOG-214, and why Sofia drops out. Heedpath's own screen, 1.2.5, sample site.</figcaption>
   </figure>
 
   <h2 id="from-the-issue">4. From the issue</h2>
-  <p>Open an issue, open its <strong>•••</strong> menu and choose <strong>Check notifications</strong>. The same check opens with the issue filled in. The menu item is shown to Jira admins only.</p>
+  <p>Open an issue, open its <strong>•••</strong> menu and choose <strong>Check notifications</strong>. The check opens with the issue filled in. The menu item is shown to Jira admins only.</p>
+  <figure class="slot" id="shot-9">
+    <div class="slot-box" role="img" aria-label="Screenshot to follow: LOG-214's more-actions menu open with Check notifications, and the Heedpath dialog it opens with the issue key filled in">Screenshot to follow: the issue menu, inside Jira</div>
+    <figcaption>The issue menu, for Jira admins.</figcaption>
+  </figure>
 
   <h2 id="cannot-tell">When the answer is Cannot tell</h2>
-  <p>Heedpath does not guess. When Jira does not return something the answer depends on, the answer is Cannot tell, and it names the reason. The usual ones:</p>
-  <ul>
-    <li>the project is team-managed, so it has no notification scheme;</li>
-    <li>Jira did not return the project's notification scheme, or the person's product access;</li>
-    <li>the only line that could include the person is Current User, Change made by is empty, and the person can browse the issue;</li>
-    <li>your own account cannot see the issue's watchers (View Voters and Watchers), so the All Watchers line cannot be read, and the person can browse the issue.</li>
-  </ul>
+  <p>Heedpath does not guess. When Jira does not return something the answer depends on, it says Cannot tell and names the reason: a team-managed project (it has no notification scheme); a notification scheme or product access Jira did not return; Current User with Change made by empty; or your own account cannot see the watchers (View Voters and Watchers) or cannot open the issue.</p>
 
-  <h2 id="cannot-see">What Heedpath cannot see</h2>
-  <p>Every answer ends with this block; each item names where to check instead. It is in full in the answer <a href="#reading">above</a>. In short: the person's own notification settings, whether an email was delivered, @mention and share emails, Jira Service Management customer notifications, and which event a workflow transition fires.</p>
-
-  <h2 id="limits">Other limits</h2>
+  <h2 id="limits">What Heedpath cannot see, and other limits</h2>
   <ul>
+    <li><strong>Every answer ends with what Heedpath cannot see</strong>, each item with where to check instead: the person's own notification settings, whether an email reached the person, @mention and share emails, Jira Service Management customer notifications, and which event Jira fires.</li>
     <li><strong>Configuration, not deliveries.</strong> “Notified by the scheme” is not a record of an email.</li>
-    <li><strong>Now, not then.</strong> Heedpath reads the scheme, groups, roles, watchers and fields as they are when you run the check.</li>
     <li><strong>Single Email Address</strong> lines: Atlassian stopped sending to them in Jira Cloud in 2023; Heedpath shows them with that note.</li>
-    <li><strong>Large lists</strong> take a while: Who gets this checks 40 people per step.</li>
+    <li><strong>Large lists and Jira's API quota:</strong> Who gets this costs about 5 Jira API points a person, from one allowance of 65,000 points an hour that the sites running Heedpath share, so Show members lists at most 500 group members per run. If Jira's limit is reached, the answer says so and how many minutes to wait.</li>
     <li><strong>Jira Cloud only</strong>, company-managed projects, English only. Not for Jira Data Center.</li>
   </ul>
 
   <h2 id="privacy">Privacy</h2>
-  <p>Heedpath runs on Atlassian's Forge platform and declares no external hosts, so it has nowhere outside Atlassian to send data. It reads Jira only when a Jira admin runs a check, as that admin, and stores nothing about people or issues. No analytics, no telemetry. See the <a href="../privacy.html">privacy policy</a>.</p>
+  <p>No external hosts, nothing stored about people or issues, no analytics, no telemetry. Heedpath reads Jira only when a Jira admin runs a check, as that admin. <a href="../privacy.html">Privacy policy</a>.</p>
 
   <h2 id="support">Support</h2>
-  <p>Email <a href="mailto:support@ochrestack.com">support@ochrestack.com</a> with the answer you copied. We answer every message.</p>
+  <p>Email <a href="mailto:support@ochrestack.com">support@ochrestack.com</a> with the answer you copied. We answer every message, usually within one business day.</p>
 </main>
 <footer>
   <a href="../guides/">Guides</a>
