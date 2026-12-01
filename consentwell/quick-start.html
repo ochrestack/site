@@ -81,7 +81,7 @@
   <p>Requires WordPress 6.5&nbsp;or later, PHP 7.4&nbsp;or later, and an administrator account.</p>
   <h3 id="install-free">The free plugin</h3>
   <ol>
-    <li>Download <a href="download/consentwell.zip?v=1.0.7">consentwell.zip</a> (version 1.0.7) from this site. Do not unzip it.</li>
+    <li>Download <a href="download/consentwell.zip?v=1.0.8">consentwell.zip</a> (version 1.0.8) from this site. Do not unzip it.</li>
     <li>In WordPress, go to <strong>Plugins &gt; Add Plugin</strong> (WordPress 6.5&nbsp;calls it <strong>Add New Plugin</strong>), click <strong>Upload Plugin</strong>, choose <code>consentwell.zip</code>, then <strong>Install Now</strong> and <strong>Activate Plugin</strong>.</li>
     <li>WordPress says &ldquo;Plugin activated.&rdquo; Consentwell adds no wizard, no redirect and no notice. Find it in two places: a <strong>Check a page</strong> link under its name on the Plugins screen, and <strong>Tools &gt; Consentwell</strong>.</li>
   </ol>
@@ -89,11 +89,11 @@
   <ol>
     <li>Download <code>consentwell-pro-<wbr>download.zip</code> from Polar, through the link in the order email, and unzip it once. It holds <code>consentwell.zip</code>, <code>consentwell-pro.zip</code> and <code>INSTALL.txt</code>. Upload the two zips inside it, not the download itself: uploading <code>consentwell-pro-<wbr>download.zip</code> shows &ldquo;No valid plugins were found.&rdquo; Do not unzip the two plugin zips.</li>
     <li>Install and activate <code>consentwell.zip</code> first, as above (skip this if the free plugin is already active).</li>
-    <li>Then do the same with <code>consentwell-pro.zip</code>. Pro adds <strong>Tools &gt; Consentwell Pro</strong>. If you upload Pro alone, the Plugins screen says &ldquo;You cannot activate this plugin as it has unmet requirements&rdquo; and WordPress will not activate it; install and activate the free plugin first.</li>
+    <li>Then do the same with <code>consentwell-pro.zip</code>. Pro adds <strong>Tools &gt; Consentwell Pro</strong>.</li>
   </ol>
+  <p>Upload Pro before the free plugin and WordPress shows a greyed Activate and a red box: &ldquo;This plugin cannot be activated because required plugins are missing or inactive.&rdquo; The Activate Plugin button on the upload-result page leads to an error page that names <code>consentwell</code>. Install and activate the free plugin first.</p>
 
-    <figure class="wide">
-    <p class="swipe-hint narrow-only">On a phone the screenshots are wider than the screen: swipe each one sideways to read it &rarr;</p>
+  <figure class="wide wide-only">
     <div class="swipe-wrap"><div class="scroll-x"><img class="ui" src="img/plugins-list.png" alt="The Plugins screen on the demo bakery site: Complianz, Consentwell – Check What Loads After Reject with a 'Check a page' link and Deactivate, Contact Form 7 and SQLite Database Integration" loading="lazy" width="1424" height="435"></div></div>
     <figcaption>After activation: the <strong>Check a page</strong> link on the Plugins screen opens the check screen.</figcaption>
   </figure>
@@ -106,9 +106,13 @@
     <li>Read the result under the status line. Under <strong>Share this result</strong>, <strong>Copy as text</strong> gives a plain-text summary for your consent plugin&rsquo;s support forum.</li>
   </ol>
   <p>What the check does while it runs, and the second button, <strong>Server-side check only</strong>, are explained in <a href="details.html#during">Consentwell in detail</a>.</p>
-  <figure class="wide">
+  <figure class="wide wide-only">
     <div class="swipe-wrap"><div class="scroll-x"><img class="ui" src="img/tools-first-screen.png" alt="Tools &gt; Consentwell before any check: the heading, 'Does the consent banner show on a page of your site, and what still loads after Reject? Checked as a logged-out visitor.', the Page to check list set to Home page beside the address field, the Check this page and Server-side check only buttons with 'No check window and no Reject click: only the page's HTML and the cookies it sets.', the line saying results are technical facts and not legal advice, the note naming Complianz 7.5.7, and 'Last 20 checks: No checks yet'" loading="lazy" width="1424" height="537"></div></div>
     <figcaption>Tools &gt; Consentwell before the first check.</figcaption>
+  </figure>
+  <figure class="narrow-only">
+    <img class="ui" src="img/tools-check-window-phone.png" alt="Tools &gt; Consentwell while a check runs, at phone width: the status line 'Scrolling the page and watching for late requests…' and, below it, the check window showing the Lindenhof Bakery home page with the Complianz banner (Accept, Deny, View preferences)" loading="lazy" width="640" height="718">
+    <figcaption>While a check runs: the status line, and the page in the check window.</figcaption>
   </figure>
 
   <h2 id="reading">Reading the result</h2>
@@ -118,8 +122,8 @@
     <li><strong>An empty After Reject list is not an all-clear:</strong> it means nothing to another domain was seen in the seconds watched, which are printed under each list.</li>
   </ul>
   <figure class="wide">
-    <div class="swipe-wrap"><div class="scroll-x"><a href="img/contact-result.png"><img class="ui" src="img/contact-result.png" alt="The whole result for the demo bakery's contact page: three green 'yes' rows (banner in the page HTML, visible on screen, Reject button visible on the first layer), 'Consentwell clicked the banner's Reject button, then reloaded the page', then the Before any choice list and the After Reject list, each with four rows, 'Watched about 8 seconds' and the cookies line (after Reject: none, '7 cookies of the consent plugin's own record are not listed')" loading="lazy" width="1424" height="1341"></a></div></div>
-    <figcaption>A whole result: the banner facts, then the two lists.</figcaption>
+    <a href="img/contact-result.png"><picture><source media="(max-width: 600px)" srcset="img/after-reject-phone.png" width="498" height="586"><img class="ui" src="img/contact-result.png" alt="The whole result for the demo bakery's contact page: three green 'yes' rows (banner in the page HTML, visible on screen, Reject button visible on the first layer), 'Consentwell clicked the banner's Reject button, then reloaded the page', then the Before any choice list and the After Reject list, each with four rows, 'Watched about 9 seconds' and the cookies line (after Reject: none, '7 cookies of the consent plugin's own record are not listed'). On a phone the picture shows the three banner facts and the first address instead" loading="lazy" width="1424" height="1341"></picture></a>
+    <figcaption>A whole result: the banner facts, then the two lists (on a phone, the facts and the first address).</figcaption>
   </figure>
 
   <h2 id="pro-steps">Consentwell Pro</h2>
@@ -129,8 +133,8 @@
     <li>At the end: a summary, a table of every page with each page&rsquo;s likely cause under its address, and <strong>Download CSV</strong>.</li>
     <li>Pro clicks Reject on Complianz and CookieYes banners; on any other banner it lists what loads before any choice only.</li>
   </ol>
-  <figure class="wide">
-    <div class="swipe-wrap"><div class="scroll-x"><img class="ui" src="img/pro-summary.png" alt="Tools &gt; Consentwell Pro after two runs on the demo bakery site: the summary (9 of 9 pages checked; two rows, pages with third-party requests after Reject, 9, and before any choice, 9; then one line, 'No page with: banner did not show, ...', naming the cases with no page), the most common addresses before any choice and after Reject with the number of pages for each, and a Since the previous run list: three new addresses requested after Reject on the Our breads page, and 'banner did not show' gone, with a Download CSV button" loading="lazy" width="1424" height="1705"></div></div>
+  <figure class="wide wide-only">
+    <div class="swipe-wrap"><div class="scroll-x"><img class="ui" src="img/pro-summary.png" alt="Tools &gt; Consentwell Pro after two runs on the demo bakery site: the summary (9 of 9 pages checked; two rows, pages with third-party requests after Reject, 9, and before any choice, 9; then one line, 'No page had any of the other 7 cases.', with the case names behind it), the most common addresses before any choice and after Reject with the number of pages for each, and a Since the previous run list: three new addresses requested after Reject on the Our breads page, and 'banner did not show' gone, with a Download CSV button" loading="lazy" width="1424" height="1660"></div></div>
     <figcaption>Pro after two runs on the demo bakery. The theme template was fixed between them: the second run lists “banner did not show” as gone for the “Our breads” page, and three addresses as new after Reject (the page now loads what the other pages load).</figcaption>
   </figure>
 
